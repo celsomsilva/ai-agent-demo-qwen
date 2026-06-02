@@ -1,6 +1,7 @@
 package com.celso.agentdemo;
 
 import java.util.List;
+import java.time.LocalDateTime;
 
 /**
  * AgentDemo
@@ -63,9 +64,16 @@ public class AgentDemo {
 		LeadStatus.CAPTURED
 	    );
 	    
+	    
    	    System.out.println("Lead persisted successfully.");
 	    
 	    db.printAllLeads();
+	    
+	    PreEventWorkflow workflow =  new PreEventWorkflow();
+
+	    workflow.execute(db,1);
+	    
+	    db.printAllInteractions();
 	    
 
             LLM llm = new LLM();

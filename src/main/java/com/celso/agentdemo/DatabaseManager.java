@@ -7,6 +7,7 @@ import java.sql.Statement;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
+
 /**
  * DatabaseManager
  *
@@ -29,11 +30,14 @@ public class DatabaseManager {
                 DATABASE_URL
         );
     }
-
-    public void initializeDatabase() {
+    
+   public void initializeDatabase() {
 
         createLeadTable();
-    }
+
+        createInteractionTable();
+   }
+
 
     private void createLeadTable() {
 
@@ -71,6 +75,40 @@ public class DatabaseManager {
             );
         }
     }
+    
+    private void createInteractionTable() {
+
+	    String sql = """
+		CREATE TABLE IF NOT EXISTS interaction (
+
+		    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+		    lead_id INTEGER NOT NULL,
+
+		    type TEXT NOT NULL,
+
+		    message TEXT NOT NULL,
+
+		    created_at TEXT NOT NULL
+		)
+		""";
+
+	    try (
+		    Connection conn = getConnection();
+		    Statement stmt = conn.createStatement()
+	    ) {
+
+		stmt.execute(sql);
+
+	    } catch (SQLException e) {
+
+		throw new RuntimeException(
+		        "Failed to create interaction table",
+		        e
+		);
+	    }
+  }
+    
     
 	    /**
 	 * Persists a lead into the database.
@@ -189,6 +227,105 @@ public class DatabaseManager {
 
 		throw new RuntimeException(
 		        "Failed to retrieve leads",
+		        e
+		);
+	    }
+	}
+	
+		/**
+	 * Prints all interactions currently stored
+	 * in the database.
+	 *
+	 * This method is intended for demonstration,
+	 * validation, and debugging purposes.
+	 */
+	public void printAllInteractions() {
+
+	    String sql =
+		    "SELECT * FROM interaction";
+
+	    try (
+		    Connection conn = getConnection();
+		    Statement stmt =
+		            conn.createStatement();
+		    ResultSet rs =
+		            stmt.executeQuery(sql)
+	    ) {
+
+		System.out.println();
+
+		System.out.println(
+		        "========== STORED INTERACTIONS =========="
+		);
+
+		while (rs.next()) {
+
+		    System.out.printf(
+		            "%d | %d | %s | %s | %s%n",
+		            rs.getInt("id"),
+		            rs.getLong("lead_id"),
+		            rs.getString("type"),
+		            rs.getString("message"),
+		            rs.getString("created_at")
+		    );
+		}
+
+	    } catch (SQLException e) {
+
+		throw new RuntimeException(
+		        "Failed to retrieve interactions",
+		        e
+		);
+	    }
+	}
+	
+	    
+	
+	public void saveInteraction(Interaction interaction) {
+
+	    String sql = """
+		INSERT INTO interaction (
+
+		    lead_id,
+		    type,
+		    message,
+		    created_at
+
+		) VALUES (?, ?, ?, ?)
+		""";
+
+	    try (
+		    Connection conn = getConnection();
+		    PreparedStatement stmt =
+		            conn.prepareStatement(sql)
+	    ) {
+
+		stmt.setLong(
+		        1,
+		        interaction.getLeadId()
+		);
+
+		stmt.setString(
+		        2,
+		        interaction.getType()
+		);
+
+		stmt.setString(
+		        3,
+		        interaction.getMessage()
+		);
+
+		stmt.setString(
+		        4,
+		        interaction.getTimestamp().toString()
+		);
+
+		stmt.executeUpdate();
+
+	    } catch (SQLException e) {
+
+		throw new RuntimeException(
+		        "Failed to save interaction",
 		        e
 		);
 	    }
