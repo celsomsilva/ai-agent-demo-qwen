@@ -1,0 +1,196 @@
+package com.celso.agentdemo;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+
+/**
+ * DatabaseManager
+ *
+ * Centralizes database access and schema
+ * initialization for the application.
+ *
+ * The current implementation uses SQLite
+ * to provide lightweight persistence with
+ * minimal deployment requirements.
+ */
+public class DatabaseManager {
+
+    private static final String DATABASE_URL =
+            "jdbc:sqlite:agent.db";
+
+    public Connection getConnection()
+            throws SQLException {
+
+        return DriverManager.getConnection(
+                DATABASE_URL
+        );
+    }
+
+    public void initializeDatabase() {
+
+        createLeadTable();
+    }
+
+    private void createLeadTable() {
+
+        String sql = """
+            CREATE TABLE IF NOT EXISTS lead (
+
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+                name TEXT NOT NULL,
+
+                role TEXT NOT NULL,
+
+                company TEXT NOT NULL,
+
+                company_size INTEGER NOT NULL,
+
+                qualification TEXT NOT NULL,
+
+                status TEXT NOT NULL
+            )
+            """;
+
+        try (
+                Connection conn = getConnection();
+                Statement stmt = conn.createStatement()
+        ) {
+
+            stmt.execute(sql);
+
+        } catch (SQLException e) {
+
+            throw new RuntimeException(
+                    "Failed to create lead table",
+                    e
+            );
+        }
+    }
+    
+	    /**
+	 * Persists a lead into the database.
+	 *
+	 * The lead qualification and workflow status
+	 * are stored together with the lead profile,
+	 * allowing the application to track both
+	 * commercial value and funnel progression.
+	 *
+	 * @param lead lead to persist
+	 * @param qualification lead qualification level
+	 * @param status current workflow status
+	 */
+	public void saveLead(
+		Lead lead,
+		LeadQualification qualification,
+		LeadStatus status
+	) {
+
+	    String sql = """
+		INSERT INTO lead (
+
+		    name,
+		    role,
+		    company,
+		    company_size,
+		    qualification,
+		    status
+
+		) VALUES (?, ?, ?, ?, ?, ?)
+		""";
+
+	    try (
+		    Connection conn = getConnection();
+		    PreparedStatement stmt =
+		            conn.prepareStatement(sql)
+	    ) {
+
+		stmt.setString(
+		        1,
+		        lead.getName()
+		);
+
+		stmt.setString(
+		        2,
+		        lead.getRole()
+		);
+
+		stmt.setString(
+		        3,
+		        lead.getCompany()
+		);
+
+		stmt.setInt(
+		        4,
+		        lead.getCompanySize()
+		);
+
+		stmt.setString(
+		        5,
+		        qualification.name()
+		);
+
+		stmt.setString(
+		        6,
+		        status.name()
+		);
+
+		stmt.executeUpdate();
+
+	    } catch (SQLException e) {
+
+		throw new RuntimeException(
+		        "Failed to save lead",
+		        e);
+	    }
+	}
+	
+		/**
+	 * Prints all leads currently stored in the database.
+	 *
+	 * This method is intended for demonstration,
+	 * validation, and debugging purposes.
+	 */
+	public void printAllLeads() {
+
+	    String sql =
+		    "SELECT * FROM lead";
+
+	    try (
+		    Connection conn = getConnection();
+		    var stmt = conn.createStatement();
+		    ResultSet rs = stmt.executeQuery(sql)
+	    ) {
+
+		System.out.println();
+		System.out.println(
+		        "========== STORED LEADS =========="
+		);
+
+		while (rs.next()) {
+
+		    System.out.printf(
+		            "%d | %s | %s | %s | %d | %s | %s%n",
+		            rs.getInt("id"),
+		            rs.getString("name"),
+		            rs.getString("role"),
+		            rs.getString("company"),
+		            rs.getInt("company_size"),
+		            rs.getString("qualification"),
+		            rs.getString("status")
+		    );
+		}
+
+	    } catch (SQLException e) {
+
+		throw new RuntimeException(
+		        "Failed to retrieve leads",
+		        e
+		);
+	    }
+	}
+}
