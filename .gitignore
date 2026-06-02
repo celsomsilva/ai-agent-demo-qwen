@@ -1,0 +1,57 @@
+# Gradle
+.gradle/
+build/
+
+# Eclipse
+.project
+.classpath
+.settings/
+bin/
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment files
+.env
+.env.*
+
+# Local configuration
+application-local.properties
+
+# Secrets
+*.pem
+*.key
+*.p12
+
+# Temporary files
+tmp/
+temp/
+
+# Test reports
+reports/
+
