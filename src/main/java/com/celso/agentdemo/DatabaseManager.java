@@ -36,6 +36,8 @@ public class DatabaseManager {
         createLeadTable();
 
         createInteractionTable();
+        
+        createMeetingTable();
    }
 
 
@@ -108,6 +110,39 @@ public class DatabaseManager {
 		);
 	    }
   }
+  
+  
+	private void createMeetingTable() {
+
+	    String sql = """
+		CREATE TABLE IF NOT EXISTS meeting (
+
+		    id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+		    lead_id INTEGER NOT NULL,
+
+		    scheduled_at TEXT NOT NULL,
+
+		    status TEXT NOT NULL
+		)
+		""";
+
+	    try (
+		    Connection conn = getConnection();
+		    Statement stmt =
+		            conn.createStatement()
+	    ) {
+
+		stmt.execute(sql);
+
+	    } catch (SQLException e) {
+
+		throw new RuntimeException(
+		        "Failed to create meeting table",
+		        e
+		);
+	    }
+	}  
     
     
 	    /**
@@ -279,6 +314,48 @@ public class DatabaseManager {
 	    }
 	}
 	
+	
+	
+	public void printAllMeetings() {
+
+	    String sql =
+		    "SELECT * FROM meeting";
+
+	    try (
+		    Connection conn = getConnection();
+		    Statement stmt =
+		            conn.createStatement();
+		    ResultSet rs =
+		            stmt.executeQuery(sql)
+	    ) {
+
+		System.out.println();
+
+		System.out.println(
+		        "========== STORED MEETINGS =========="
+		);
+
+		while (rs.next()) {
+
+		    System.out.printf(
+		            "%d | %d | %s | %s%n",
+		            rs.getInt("id"),
+		            rs.getLong("lead_id"),
+		            rs.getString("scheduled_at"),
+		            rs.getString("status")
+		    );
+		}
+
+	    } catch (SQLException e) {
+
+		throw new RuntimeException(
+		        "Failed to retrieve meetings",
+		        e
+		);
+	    }
+	}
+	
+	    
 	    
 	
 	public void saveInteraction(Interaction interaction) {
@@ -330,4 +407,53 @@ public class DatabaseManager {
 		);
 	    }
 	}
+	
+	
+	
+	public void saveMeeting(
+		Meeting meeting
+	) {
+
+	    String sql = """
+		INSERT INTO meeting (
+
+		    lead_id,
+		    scheduled_at,
+		    status
+
+		) VALUES (?, ?, ?)
+		""";
+
+	    try (
+		    Connection conn = getConnection();
+		    PreparedStatement stmt =
+		            conn.prepareStatement(sql)
+	    ) {
+
+		stmt.setLong(
+		        1,
+		        meeting.getLeadId()
+		);
+
+		stmt.setString(
+		        2,
+		        meeting.getDateTime().toString()
+		);
+
+		stmt.setString(
+		        3,
+		        meeting.getStatus()
+		);
+
+		stmt.executeUpdate();
+
+	    } catch (SQLException e) {
+
+		throw new RuntimeException(
+		        "Failed to save meeting",
+		        e
+		);
+	    }
+	}	
+
 }

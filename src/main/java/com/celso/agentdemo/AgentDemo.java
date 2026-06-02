@@ -2,6 +2,7 @@ package com.celso.agentdemo;
 
 import java.util.List;
 import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 /**
  * AgentDemo
@@ -67,14 +68,37 @@ public class AgentDemo {
 	    
    	    System.out.println("Lead persisted successfully.");
 	    
-	    db.printAllLeads();
+	    db.printAllLeads();	    
 	    
 	    PreEventWorkflow workflow =  new PreEventWorkflow();
-
 	    workflow.execute(db,1);
+	    
+	    
+	    PostEventWorkflow postEventWorkflow = new PostEventWorkflow();
+	    postEventWorkflow.execute(db,1);	    
 	    
 	    db.printAllInteractions();
 	    
+	    
+	    db.saveMeeting(
+	        new Meeting(1,
+                    LocalDateTime.now()
+                        .plusDays(3),
+                    "SCHEDULED"
+                )
+	    );
+
+	    db.printAllMeetings();
+	    
+	    
+	    
+	    Event event = new Event(
+                "Cybersecurity Executive Summit",
+                LocalDate.now().plusDays(30),
+                "Sao Paulo"
+            );	    
+            
+
 
             LLM llm = new LLM();
 
@@ -92,6 +116,7 @@ public class AgentDemo {
                     recommendAction(qualification);
 
             printReport(
+            	    event,
                     lead,
                     qualification,
                     enrichment,
@@ -360,12 +385,38 @@ public class AgentDemo {
      * Prints the workflow results in a structured format.
      */
     private static void printReport(
+    	    Event event,
             Lead lead,
             LeadQualification qualification,
             String enrichment,
             String message,
             String action
     ) {
+    
+	System.out.println();
+	System.out.println(
+		"================================================"
+	);
+
+	System.out.println(
+		"EVENT"
+	);
+
+	System.out.println(
+		"================================================"
+	);
+
+	System.out.println(
+		"Name: " + event.getName()
+	);
+
+	System.out.println(
+		"Date: " + event.getDate()
+	);
+
+	System.out.println(
+		"Location: " + event.getLocation()
+	);
 
         section("LEAD PROFILE");
 

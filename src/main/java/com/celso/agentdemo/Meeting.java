@@ -29,12 +29,34 @@ import java.time.LocalDateTime;
  * sales pipeline analysis, and ROI evaluation
  * of marketing events.
  */
-public class Meeting {/*
+public class Meeting {
 
     private final long leadId;
 
     private final LocalDateTime dateTime;
 
-    private final String status;*/
+    private final String status;
 
+    public Meeting(
+            long leadId,
+            LocalDateTime dateTime,
+            String status
+    ) {
+
+        this.leadId = leadId;
+        this.dateTime = dateTime;
+        this.status = status;
+    }
+
+    public long getLeadId() {
+        return leadId;
+    }
+
+    public LocalDateTime getDateTime() {
+        return dateTime;
+    }
+
+    public String getStatus() {
+        return status;
+    }
 }
