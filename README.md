@@ -99,15 +99,18 @@ ai-agent-demo-qwen/
 ## Architecture
 
 ```
-Landing Page -> Lead Capture -> Lead Qualification -> SQLite Database -> Pre-Event Workflow -> 
--> Event -> Post-Event Workflow -> Meeting Scheduling -> LLM Enrichment -> Personalized Communication
+Landing Page -> Lead Capture -> Lead Qualification -> SQLite Database -> 
+-> Pre-Event Workflow -> Event -> Post-Event Workflow -> Meeting Scheduling ->
+-> LLM Enrichment -> Personalized Communication
 ```
 
 AI Integration Flow:
 
 ```
-Java Application -> PromptBuilder -> LLM Client -> http://localhost:8080/v1/chat/completions -> 
--> llama-server -> Qwen2.5-1.5B-Instruct  -> Generated Response  -> Lead Enrichment / Personalized Message
+Java Application -> PromptBuilder -> LLM Client -> 
+-> http://localhost:8080/v1/chat/completions -> llama-server -> 
+-> Qwen2.5-1.5B-Instruct  -> Generated Response  -> 
+-> Lead Enrichment / Personalized Message
 ```
 
 
@@ -488,11 +491,15 @@ the application should execute the simulated event engagement workflow.
 The expected flow is similar to:
 
 ```
-Lead captured -> Lead qualified -> Lead persisted in SQLite -> Pre-event communication generated -> 
+Lead captured -> Lead qualified -> Lead persisted in SQLite -> 
 
--> Event participation simulated -> Post-event follow-up generated -> Meeting scheduling simulated -> 
+-> Pre-event communication generated -> Event participation simulated ->
 
--> Lead profile enriched with local LLM  -> Personalized message generated -> Workflow completed
+-> Post-event follow-up generated -> Meeting scheduling simulated -> 
+
+-> Lead profile enriched with local LLM  -> Personalized message generated ->
+
+-> Workflow completed
 ```
 
 
