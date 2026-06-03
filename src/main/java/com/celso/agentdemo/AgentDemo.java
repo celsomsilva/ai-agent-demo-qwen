@@ -7,19 +7,26 @@ import java.time.LocalDate;
 /**
  * AgentDemo
  *
- * Demonstrates a simple AI-assisted lead qualification workflow.
+ * Demonstrates an AI-assisted event engagement
+ * workflow for lead qualification and conversion.
  *
  * The workflow consists of:
  *
- * 1. Lead creation
- * 2. Lead classification
- * 3. Lead enrichment using an LLM
- * 4. Personalized message generation
- * 5. Follow-up recommendation
+ * 1. Event creation
+ * 2. Lead capture
+ * 3. Lead qualification
+ * 4. SQLite persistence
+ * 5. Pre-event engagement workflow
+ * 6. Post-event engagement workflow
+ * 7. Meeting scheduling
+ * 8. Lead enrichment using an LLM
+ * 9. Personalized message generation
+ * 10. Follow-up recommendation
  *
- * The purpose of this example is educational and focuses
- * on illustrating how business rules and Large Language Models
- * can be combined inside a Java application.
+ * The purpose of this example is educational and
+ * illustrates how business rules, workflow
+ * automation, persistence, and Large Language
+ * Models can be combined inside a Java application.
  */
 public class AgentDemo {
 

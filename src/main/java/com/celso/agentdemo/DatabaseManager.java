@@ -22,7 +22,15 @@ public class DatabaseManager {
 
     private static final String DATABASE_URL =
             "jdbc:sqlite:agent.db";
-
+            
+            
+    /**
+     * Creates and returns a new database connection.
+     *
+     * @return active SQLite connection
+     * @throws SQLException if the connection
+     * cannot be established
+     */
     public Connection getConnection()
             throws SQLException {
 
@@ -31,6 +39,14 @@ public class DatabaseManager {
         );
     }
     
+    
+    
+   /**
+   * Initializes the application database schema.
+   *
+   * All required tables are created if they
+   * do not already exist.
+   */ 
    public void initializeDatabase() {
 
         createLeadTable();
@@ -41,6 +57,11 @@ public class DatabaseManager {
    }
 
 
+   /**
+    * Creates the lead table used to store
+    * captured lead information together with
+    * qualification and workflow status.
+    */
     private void createLeadTable() {
 
         String sql = """
@@ -78,6 +99,11 @@ public class DatabaseManager {
         }
     }
     
+    
+    /**
+     * Creates the interaction table used to store
+     * communication history and workflow events.
+     */
     private void createInteractionTable() {
 
 	    String sql = """
@@ -111,7 +137,10 @@ public class DatabaseManager {
 	    }
   }
   
-  
+  	/**
+  	 * Creates the meeting table used to store
+  	 * scheduled commercial meetings.
+  	 */
 	private void createMeetingTable() {
 
 	    String sql = """
@@ -222,7 +251,7 @@ public class DatabaseManager {
 	    }
 	}
 	
-		/**
+	/**
 	 * Prints all leads currently stored in the database.
 	 *
 	 * This method is intended for demonstration,
@@ -267,7 +296,7 @@ public class DatabaseManager {
 	    }
 	}
 	
-		/**
+	/**
 	 * Prints all interactions currently stored
 	 * in the database.
 	 *
@@ -315,7 +344,13 @@ public class DatabaseManager {
 	}
 	
 	
-	
+	/**
+ 	* Prints all meetings currently stored
+ 	* in the database.
+ 	*
+ 	* This method is intended for demonstration,
+ 	* validation, and debugging purposes.
+ 	*/
 	public void printAllMeetings() {
 
 	    String sql =
@@ -357,7 +392,11 @@ public class DatabaseManager {
 	
 	    
 	    
-	
+	/**
+ 	* Persists an interaction into the database.
+ 	*
+ 	* @param interaction interaction to persist
+	*/
 	public void saveInteraction(Interaction interaction) {
 
 	    String sql = """
@@ -409,7 +448,11 @@ public class DatabaseManager {
 	}
 	
 	
-	
+	/**
+ 	* Persists a meeting into the database.
+ 	*
+ 	* @param meeting meeting to persist
+	*/
 	public void saveMeeting(
 		Meeting meeting
 	) {
