@@ -51,9 +51,14 @@ public class AgentDemo {
     
         DatabaseManager db = new DatabaseManager();
 
+
         db.initializeDatabase();
 
         System.out.println("Database initialized.");
+        
+                
+        // Uncomment for clean demo executions
+	// db.clearAllData();
 
         try {
 

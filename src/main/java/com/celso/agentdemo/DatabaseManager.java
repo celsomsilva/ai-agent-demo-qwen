@@ -497,6 +497,35 @@ public class DatabaseManager {
 		        e
 		);
 	    }
+	}
+	
+	/**
+	 * Removes all application data and resets SQLite auto-increment counters.
+	 */
+	public void clearAllData() {
+
+	    try (
+		    Connection conn = getConnection();
+		    Statement stmt = conn.createStatement()
+	    ) {
+
+		stmt.executeUpdate("DELETE FROM interaction");
+		stmt.executeUpdate("DELETE FROM meeting");
+		stmt.executeUpdate("DELETE FROM lead");
+
+		stmt.executeUpdate("DELETE FROM sqlite_sequence");
+
+		System.out.println(
+		        "All application data removed."
+		);
+
+	    } catch (SQLException e) {
+
+		System.err.println(
+		        "Error clearing database: "
+		                + e.getMessage()
+		);
+	    }
 	}	
 
 }
