@@ -149,11 +149,16 @@ Meeting
 The Java application communicates with the local LLM through an OpenAI-compatible HTTP endpoint exposed by `llama-server`.
 
 
-Java Application
-Local HTTP Client
-http://localhost:8080/v1/chat/completions
-llama.cpp / llama-server
-Qwen2.5 GGUF model
+```mermaid
+flowchart LR
+    A[Java Application]
+    B[Local HTTP Client]
+    C["OpenAI-compatible API<br/>http://localhost:8080/v1/chat/completions"]
+    D["llama-server (llama.cpp)"]
+    E["Qwen2.5 GGUF Model"]
+
+    A --> B --> C --> D --> E
+```
 
 
 ---
