@@ -176,6 +176,61 @@ flowchart LR
 
 ---
 
+## Security
+
+This project is intended for learning purposes.
+
+When running local LLMs or AI agents, consider following these security best practices:
+
+- Run the application from a dedicated **non-administrator** user account.
+- On Linux, avoid adding this user to the `sudo` group.
+- On Windows, use a dedicated **Standard (non-administrator)** account.
+- Prefer running the LLM server inside a Docker container or Virtual Machine whenever possible.
+- Only download models and binaries from trusted sources.
+
+Running agents with the principle of least privilege helps reduce the impact of software bugs, prompt injection attacks, or malicious code execution.
+
+### Example
+
+An AI agent is designed to perform file management tasks.
+
+If the agent misinterprets a request because of a software bug, prompt injection, or an unexpected model response, it may attempt operations beyond what was intended.
+
+**Administrator account**
+
+```
+Agent permissions:
+✓ System files
+✓ User files
+✓ Configuration files
+```
+
+**Dedicated non-administrator account**
+
+```
+Agent permissions:
+✗ System files
+✓ Files owned by the dedicated account
+✗ Other users' files
+```
+
+Using a dedicated non-administrator account limits the impact of mistakes by restricting what the agent is allowed to access.
+
+
+### Optional: Run the LLM in Docker
+
+Instead of running the model directly on the host operating system, you may choose to run your LLM server inside a Docker container.
+
+This provides an additional isolation layer and makes environment management easier.
+
+```
+Host -> Java Agent / Docker -> LLM Server
+```
+
+The Java application communicates with the LLM through its OpenAI-compatible HTTP API exactly as before.
+
+---
+
 ## 1. Install Java and Basic Tools
 
 ```bash
