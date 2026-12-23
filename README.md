@@ -2,6 +2,17 @@
 
 AI-powered event engagement workflow that qualifies leads, automates pre-event and post-event communication, enriches lead profiles using a local Large Language Model (LLM), and schedules follow-up meetings.
 
+---
+---
+
+Making a few adjustments this week
+
+
+---
+---
+
+
+
 This project combines Java, Gradle, SQLite persistence, business workflow automation, and a local LLM served through an OpenAI-compatible API using `llama.cpp`.
 
 ---
