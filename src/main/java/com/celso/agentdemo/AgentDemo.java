@@ -58,7 +58,7 @@ public class AgentDemo {
         
                 
         // Uncomment for clean demo executions
-	// db.clearAllData();
+	 db.clearAllData();
 
         try {
 
@@ -71,7 +71,7 @@ public class AgentDemo {
 
             LeadQualification qualification = classifyLead(lead);
             
-            db.saveLead(
+            long leadId = db.saveLead(
 		lead,
 		qualification,
 		LeadStatus.CAPTURED
@@ -83,17 +83,17 @@ public class AgentDemo {
 	    db.printAllLeads();	    
 	    
 	    PreEventWorkflow workflow =  new PreEventWorkflow();
-	    workflow.execute(db,1);
+	    workflow.execute(db, leadId);
 	    
 	    
 	    PostEventWorkflow postEventWorkflow = new PostEventWorkflow();
-	    postEventWorkflow.execute(db,1);	    
+	    postEventWorkflow.execute(db, leadId);	    
 	    
 	    db.printAllInteractions();
 	    
 	    
 	    db.saveMeeting(
-	        new Meeting(1,
+	        new Meeting(leadId,
                     LocalDateTime.now()
                         .plusDays(3),
                     "SCHEDULED"
