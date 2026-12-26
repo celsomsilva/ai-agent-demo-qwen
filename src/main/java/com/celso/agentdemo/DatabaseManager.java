@@ -186,7 +186,7 @@ public class DatabaseManager {
 	 * @param qualification lead qualification level
 	 * @param status current workflow status
 	 */
-	public void saveLead(
+	public long saveLead(
 		Lead lead,
 		LeadQualification qualification,
 		LeadStatus status
@@ -208,7 +208,8 @@ public class DatabaseManager {
 	    try (
 		    Connection conn = getConnection();
 		    PreparedStatement stmt =
-		            conn.prepareStatement(sql)
+		            conn.prepareStatement(sql,
+		            Statement.RETURN_GENERATED_KEYS)
 	    ) {
 
 		stmt.setString(
@@ -241,7 +242,18 @@ public class DatabaseManager {
 		        status.name()
 		);
 
-		stmt.executeUpdate();
+                stmt.executeUpdate();
+
+                try (ResultSet keys = stmt.getGeneratedKeys()) {
+
+                    if (!keys.next()) {
+                       throw new SQLException(
+                               "SQLite did not return a lead ID."
+                       );
+                   }
+
+                   return keys.getLong(1);
+        }
 
 	    } catch (SQLException e) {
 
